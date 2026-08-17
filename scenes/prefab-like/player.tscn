@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dv0g81by17ur2"]
+
+[ext_resource type="Script" uid="uid://bmasnioh3v60q" path="res://scripts/player.gd" id="1_g2qoo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s2ks7"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_s2ks7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_s2ks7"]
+size = Vector3(0.9555664, 0.17871094, 0.57714844)
+
+[node name="Player" type="CharacterBody3D" unique_id=1104883716]
+script = ExtResource("1_g2qoo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1767489352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_s2ks7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=895672383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_s2ks7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=999902329]
+transform = Transform3D(-0.05923204, 0, -0.9982442, 0, 1, 0, 0.9982442, 0, -0.05923204, -0.0027194023, 0.73659444, -0.276716)
+mesh = SubResource("BoxMesh_s2ks7")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=279370321]
+transform = Transform3D(-0.05923204, 0, -0.9982442, 0.21452413, 0.97663575, -0.0127290515, 0.974921, -0.21490145, -0.05784813, -0.0027194023, 0.58254886, -0.2773859)
+mesh = SubResource("BoxMesh_s2ks7")

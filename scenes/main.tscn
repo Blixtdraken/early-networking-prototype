@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://s4oecbowt4f3"]
+
+[ext_resource type="PackedScene" uid="uid://cifmiqrocwrq" path="res://scenes/prefab-like/local-player.tscn" id="2_0wfyh"]
+[ext_resource type="Material" uid="uid://cprs1xnp3sdrp" path="res://visuals/materials/PlaceHolder.tres" id="2_sugp2"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vbcek"]
+size = Vector2(50, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s2ks7"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yekw6"]
+
+[sub_resource type="Sky" id="Sky_6dacq"]
+sky_material = SubResource("ProceduralSkyMaterial_yekw6")
+
+[sub_resource type="Environment" id="Environment_s2ks7"]
+background_mode = 2
+sky = SubResource("Sky_6dacq")
+
+[node name="Node3D" type="Node3D" unique_id=1118647723]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1564381503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+material_override = ExtResource("2_sugp2")
+mesh = SubResource("PlaneMesh_vbcek")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1508317349]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1909916743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_s2ks7")
+
+[node name="LocalPlayer" parent="." unique_id=1104883716 instance=ExtResource("2_0wfyh")]
+gravity = -0.367
+mouseSense = Vector2(0.2, 0.2)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=432753371]
+environment = SubResource("Environment_s2ks7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1219263670]
+transform = Transform3D(0.70710677, 0.61237246, -0.35355335, 0, 0.49999997, 0.86602545, 0.70710677, -0.61237246, 0.35355335, 0, 0, 0)
+
+[editable path="LocalPlayer"]
